@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Trọng Tuấn - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 40, 200, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 100, 150, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 90%, rgba(50, 150, 250, 0.3) 0%, transparent 50%),
+                        linear-gradient(135deg, #0a0e27 0%, #1a1147 100%);
+            z-index: -1;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: #e0e0e0;
+            text-decoration: none;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        .menu a:hover {
+            color: #667eea;
+        }
+
+        .menu a:hover::after,
+        .menu a.active::after {
+            width: 100%;
+        }
+
+        section {
+            position: relative;
+            padding: 120px 50px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
+            font-size: 24px;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .info-item span {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .hero-image {
+            flex: 0 0 400px;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .profile-circle {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-circle::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.5), transparent);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-circle img {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            z-index: 1;
+            object-fit: cover;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .education-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            line-height: 1.8;
+            backdrop-filter: blur(10px);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 60px 50px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 100px;
+        }
+
+        .footer-title {
+            font-size: 36px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            color: #808080;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-circle {
+                width: 300px;
+                height: 300px;
+            }
+
+            .profile-circle img {
+                width: 200px;
+                height: 200px;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            section {
+                padding: 100px 20px 50px;
+            }
+
+            .menu {
+                gap: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Tuấn Thanks</div>
+            <ul class="menu">
+                <li><a href="#intro" class="active">Giới thiệu</a></li>
+                <li><a href="#education">Học vấn</a></li>
+                <li><a href="#projects">Bài tập</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="intro">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Trần Trọng <br>Tuấn</h1>
+                <p class="subtitle">Information Security Student</p>
+                <div class="info-grid">
+                    <div class="info-item"><span>🎂</span> 05/05/2005</div>
+                    <div class="info-item"><span>📍</span> Thủ Đức, TP. HCM</div>
+                    <div class="info-item"><span>📧</span> 23162110@student.hcmute.edu.vn</div>
+                    <div class="info-item"><span>📱</span> 0869175874</div>
+                    <div class="info-item"><span>🎓</span> Đại học Sư phạm Kỹ thuật TP. HCM</div>
+                    <div class="info-item"><span>💼</span> Information Security</div>
+                    <div class="info-item" style="grid-column: 1/-1;">
+                        <span>🔧</span> Network, OS, Cryptography, Web Application, Cybersecurity, IoT
+                    </div>
+                    <div class="info-item" style="grid-column: 1/-1;">
+                        <span>🛠️</span> Wireshark, Burp Suite, Metasploit, Nmap
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-circle">
+                    <img src="images.jpg" alt="Profile">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Học vấn</h2>
+        <div class="education-content">
+            <p>
+                Hiện đang là sinh viên năm 3 ngành <strong style="color: #667eea;">Information Security</strong> 
+                tại <strong style="color: #667eea;">Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh</strong>. 
+                Mình có đam mê trở thành một hacker chuyên nghiệp,muốn kiếm nhiều tiền,muốn trở thành tỷ phú.Luôn muốn bản thân được học hỏi và phát triển nhiều hơn nữa trong tương lai
+            </p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Bài tập & Dự án</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <h3>Bài tập 1</h3>
+                <a href="https://tuanthanks1.odoo.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 2: Email_List</h3>
+                <a href="https://bt2-3.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 3</h3>
+                <a href="https://tuanthanks.github.io/baitapbuoibar/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 4</h3>
+                <a href="https://baitap3-1-ugh5.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 5: Bài 6.1</h3>
+                <a href="https://tuanthanks.github.io/bai6_2/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 5: Bài 6.2</h3>
+                <a href="https://tuanthanks.github.io/bai6_2/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 6: Practice Cookies</h3>
+                <a href="https://ex1-h2g1.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 7: Download Music</h3>
+                <a href="https://two3162110-trantrongtuan-dowload-music.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 8: DB Connection</h3>
+                <a href="https://ch12-db-connection-x6e9.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+
+            <div class="project-card">
+                <h3>Bài tập 9: User_Admin</h3>
+                <a href="https://two3162110-trantrongtuan-user-admin.onrender.com/" target="_blank" class="project-btn">Xem chi tiết →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3 class="footer-title">Liên hệ</h3>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/liuliu.lk9" target="_blank" class="social-icon" title="Facebook">📘</a>
+            <a href="https://github.com/tuanthanks" target="_blank" class="social-icon" title="GitHub">💻</a>
+            <a href="mailto:23162110@student.hcmute.edu.vn" class="social-icon" title="Email">📧</a>
+        </div>
+        <div class="copyright">© 2025 Trần Trọng Tuấn. All rights reserved.</div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
